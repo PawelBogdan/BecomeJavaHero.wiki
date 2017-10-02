@@ -97,6 +97,11 @@ We usually will run ```mvn install`` and sometimes we will use option ```-DskipT
 
 For more information you can check [here](http://www.mkyong.com/maven/how-to-create-a-java-project-with-maven/) and [here](https://maven.apache.org/guides/getting-started/maven-in-five-minutes.html). I used those sites while creating this document.
 
+## Exercises
+
+1. Create simple Maven project using command line
+2. Check difference between ```package``` and ```install```
+
 # Git
 
 Git is one of the most popular version control system. One of the advantages of Git is that it can be used in distributed way, I mean there can be many servers which are synchronised with each other. We will not use many features of this tool. But I will create handouts for you and I will publish them on github.
@@ -104,6 +109,13 @@ Git is one of the most popular version control system. One of the advantages of 
 We won't use git using command line. Every IDE has feature to use various number of version control systems. You need to know that git uses two kinds of repositories: ```local``` and ```remote```. As usual you ```commit``` your work, but commit is stored in local repository by default. You can send your commits to remote repository by ```push``` command and obtain data from remote repository by ```pull``` command. In fact you commit to specified branch, and you push and pull commits of specified branch. You can merge branches.
 
 For more information go [here](https://git-scm.com/book/en/v1/Getting-Started) and [here](https://alistapart.com/article/get-started-with-git).
+
+## Short overview of most common actions
+
+## Exercises
+
+1. Create repository
+2. Checkout project from: ...
 
 # Eclipse
 
