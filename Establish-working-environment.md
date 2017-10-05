@@ -1,5 +1,10 @@
 # Table of contents
 
+1. [Java](#java)
+2. [Maven](#maven)
+3. [Git](#git)
+4. [SVN](#svn)
+5. [Eclipse](#eclipse)
 
 # Java
 
@@ -18,7 +23,7 @@ We need to install `JDK`. The newest Java release is 1.9. To check if we have Ja
 ```
 If no error appears, you have everything configured.
 
-************************
+[Up](#table-of-contents) [Back](..)
 
 # Maven
 
@@ -124,6 +129,8 @@ For more information you can check [here](http://www.mkyong.com/maven/how-to-cre
 1. Create simple Maven project using command line
 2. Check difference between ```package``` and ```install```
 
+[Up](#table-of-contents) [Back](..)
+
 # Git
 
 Git is one of the most popular version control system. One of the advantages of Git is that it can be used in distributed way, I mean there can be many servers which are synchronised with each other. We will not use many features of this tool. But I will create handouts for you and I will publish them on github.
@@ -217,9 +224,13 @@ This command initializes new local repository, sets remote origin to address pro
 6. Merge changes to master branch
 7. Checkout my repository: `https://github.com/PawelBogdan/BecomeJavaHero.git`
 
+[Up](#table-of-contents) [Back](..)
+
 # SVN
 
 As homework I recommend lecture of [this short tutorial](https://tortoisesvn.net/docs/nightly/TortoiseSVN_en/tsvn-quick-start.html). We will back to SVN software in the future.
+
+[Up](#table-of-contents) [Back](..)
 
 # Eclipse
 
@@ -236,3 +247,4 @@ I will use this version whenever I want to show any screenshots and also during 
 3. Checkout Project `Training001` from my repository: `https://github.com/PawelBogdan/BecomeJavaHero.git`
 4. Create your own branch using Eclipse IDE. Do some changes and push your branch to my repository (firstly I will need your logins to do add you as contributors)
 
+[Up](#table-of-contents) [Back](..)
