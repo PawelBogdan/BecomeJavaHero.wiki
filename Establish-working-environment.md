@@ -1,3 +1,25 @@
+# Table of contents
+
+
+# Java
+
+Java is modern high-level programming language. It supports many programming paradigms. It was created to create object oriented programming, and we will be focused on this approach.
+
+Java source code is compiled to form called `bytecode`, which is executed by Java Virtual Machine. There are many implementations of Java Virtual Machine. This fact let us write application once and run it everywhere (if only JVM is installed).
+
+Java Virtual Machine is free software distributed in two packages:
+- `JRE` - Java Runtime Environment. This software enable us only to run compiled to bytecode applications
+- `JDK` - Java Development Kit. This software is necessary to compile Java applications. It also let run compiled apps. `JDK` contains more useful tools for Java developer.
+
+We need to install `JDK`. The newest Java release is 1.9. To check if we have Java installed and configured. Default localization of Java is directory: `C:\Program Files\Java`. To check if we have everything configured properly execute command:
+```bash
+> java -v
+> javac -v
+```
+If no error appears, you have everything configured.
+
+************************
+
 # Maven
 
 Maven is very useful tool to build Java applications and to manage dependencies. We can establish new Maven project ourselves, but Maven has mechanism of creating projects from archetypes included.
@@ -112,10 +134,92 @@ For more information go [here](https://git-scm.com/book/en/v1/Getting-Started) a
 
 ## Short overview of most common actions
 
+Creating local repository
+```bash
+$ git init
+```
+This command creates empty repository.
+
+If you have your local repository you can synchronise it with remote repository:
+```bash
+$ git add remote origin <url with .git in the end>
+```
+This adds remote repository called origin.
+
+You can obtain the whole content of your remote repository:
+```bash
+$ git pull origin master
+```
+This command means get from origin repository all information about branch called master.
+
+You can create your new branch:
+```bash
+$ git checkout -b <name of your newly created branch>
+```
+When you execute this command you will observe that information about branch appears in the terminal. You can change branch to other one executing command:
+```bash
+$ git checkout <name of existing branch>
+```
+
+Let us assume we are in newly created branch. We can change something in files. If we want to put information about our changes we need to execute commands:
+```bash
+$ git add <list of changed files>
+$ git commit -m "<commit description>"
+```
+Of course you can replace `git add <list of changed files>` by `git add .` called from main directory of repository.  
+It is worth to notice that you can be asked to configure your git client:
+```bash
+*** Please tell me who you are.
+
+Run
+
+  git config --global user.email "you@example.com"
+  git config --global user.name "Your Name"
+
+to set your account's default identity.
+Omit --global to set the identity only in this repository.
+```
+You should do so, because each commit has author specified. You can observe this executing command:
+```bash
+$ git log
+```
+which displays history of the repository.
+
+To send information about commits on specified branch to remote origin repository we need to execute:
+```bash
+$ git push origin <branch name>
+```
+Fortunately, git client asks about credentials to github, but you can configure your environment to use ssh keys. For more information see [here](https://help.github.com/articles/connecting-to-github-with-ssh/).
+
+You can also add your changes to master branch. To do so you need to change your actual branch:
+```bash
+$ git checkout master
+```
+and then call command
+```bash
+$ git merge <name of branch>
+```
+
+You can clone repository using one command:
+```bash
+$ git clone <address of repository>
+```
+This command initializes new local repository, sets remote origin to address provided in command, obtains master branch.
+
+
 ## Exercises
 
-1. Create repository
-2. Checkout project from: ...
+1. Create github account (use your private mail account)
+2. Create repository on github page
+3. Create local empty repository
+4. Attach your github repository as remote origin for local one
+5. Do some changes on newly created branch and send them to remote origin
+6. Merge changes to master branch
+7. Checkout my repository: `https://github.com/PawelBogdan/BecomeJavaHero.git`
+
+# SVN
+
+As homework I recommend lecture of [this short tutorial](https://tortoisesvn.net/docs/nightly/TortoiseSVN_en/tsvn-quick-start.html). We will back to SVN software in the future.
 
 # Eclipse
 
@@ -124,4 +228,11 @@ I am using Eclipse Oxygen:
 > Eclipse IDE for Java EE Developers
 
 I will use this version whenever I want to show any screenshots and also during trainings.
+
+## Exercises
+
+1. Create simple Java project (`File` -> `New` -> `Other` -> `Java Project`), add simple class, and execute project.
+2. Create Maven project using Eclipse
+3. Checkout Project `Training001` from my repository: `https://github.com/PawelBogdan/BecomeJavaHero.git`
+4. Create your own branch using Eclipse IDE. Do some changes and push your branch to my repository (firstly I will need your logins to do add you as contributors)
 
