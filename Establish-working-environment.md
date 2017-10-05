@@ -23,7 +23,7 @@ We need to install `JDK`. The newest Java release is 1.9. To check if we have Ja
 ```
 If no error appears, you have everything configured.
 
-[Up](#table-of-contents) [Back]()
+[Up](#table-of-contents) [Back](/)
 
 # Maven
 
