@@ -219,6 +219,7 @@ public class Taxi extends Car {
 3. You have the following inheritance hierarchy:
 ![Inheritance](https://github.com/PawelBogdan/BecomeJavaHero/blob/master/Wiki/Images/uml-inheritance-hierarchy.png)
 in place of `Class2` put `Car` and fill the diagram. 
+4. Which of these relation you use to implement [Facade pattern](https://en.wikipedia.org/wiki/Facade_pattern). Construct an example.
 
 [Up](#table-of-contents) [Back](https://github.com/PawelBogdan/BecomeJavaHero/wiki)
 
