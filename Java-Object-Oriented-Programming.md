@@ -8,7 +8,12 @@
     4. [Inheritance](#inheritance)
     5. [Exercises](#exercises)
     6. [Sources](#sources)
-
+3. [SOLID](#solid)
+    1. [Single responsibility principle](#single-responsibility-principle)
+    2. [Open/closed principle](#openclosed-principle)
+    3. [Liskov substitution principle](#liskov-substitution-principle)
+    4. [Interface segregation principle](#interface-segregation-principle)
+    5. [Dependency inversion principle](#dependency-inversion-principle)
 
 
 # Object vs Class
@@ -54,7 +59,7 @@ Those relations are catalogued and have special signs to mark them on UML diagra
 
 ## Association 
 
-> (...) association defines a relationship between classes of objects that allows one object instance to cause another to perform an action on its behalf. [[Source]](https://en.wikipedia.org/wiki/Association_(object-oriented_programming))
+> (...) association defines a relationship between classes of objects that allows one object instance to cause another to perform an action on its behalf. [Source](https://en.wikipedia.org/wiki/Association_(object-oriented_programming))
 
 Let us consider the following example. We have two classes:
 
@@ -235,5 +240,121 @@ in place of `Class2` put `Car` and fill the diagram.
 8. [Wikipedia - Agregacja](https://pl.wikipedia.org/wiki/Agregacja_(programowanie_obiektowe))
 9. [Wikipedia - Asocjacja](https://pl.wikipedia.org/wiki/Asocjacja_(programowanie_obiektowe))
 10. [Wikipedia - Dziedziczenie](https://pl.wikipedia.org/wiki/Dziedziczenie_(programowanie))
+
+[Up](#table-of-contents) [Back](https://github.com/PawelBogdan/BecomeJavaHero/wiki)
+
+# SOLID
+
+According to English Wikipedia:
+
+> SOLID is a mnemonic acronym for five design principles intended to make software designs more understandable, flexible and maintainable. [Source](https://en.wikipedia.org/wiki/SOLID_(object-oriented_design))
+
+## Single responsibility principle
+
+It is very simple rule: one class has to have only one responsibility. For example: class `DatabaseConnection` should be responsible for connection to database. It cannot be responsible for analysing content of database. Another example: class `Car` should describe property and behaviour of car and nothing more.
+
+According to [Wikipedia](https://en.wikipedia.org/wiki/Single_responsibility_principle) this rule is equivalent to statement:
+
+> A class should have only one reason to change.
+
+What does it mean exactly. Let's consider the example from  [Wikipedia](https://en.wikipedia.org/wiki/Single_responsibility_principle): we have class responsible for generating the reports. Imagine two situations:
+1. Content of report changes
+2. Format of report changes
+
+If both of these situation are cause of changing the class, it means the class does not satisfy the single responsibility principle.
+
+## Open/closed principle
+
+According to [Wikipedia](https://en.wikipedia.org/wiki/Open/closed_principle) we can describe this rule in the following way:
+
+> Software entities (classes, modules, functions, etc.) should be open for extension, but closed for modification.
+
+Let's consider the class responsible for operating the printer of some producer. So the class should be closed, it means nobody can change this class. If somebody would change it, the printers would stop working. But the producer created new model of the printer with a new feature. There is no point in creating the whole new class responsible for this new model of the printer. We should be able to extends existing class by adding code for the new feature. It means that the class needs to be open.
+
+In object oriented programming it means that, we should not change behaviour of released class. If we did so, the software dependent on our class would stop working. But everybody using our realised class should be able extends our class to use our code to their purposes.
+
+## Liskov substitution principle
+
+[Wikipedia](https://en.wikipedia.org/wiki/Liskov_substitution_principle) explains this rule in detail. Let's see on example. We have class:
+```Java
+public class Car {
+	public void go(int distance) {
+		// some instructions
+	}
+}
+```
+And the class extending previous one:
+```Java
+public class Taxi extends Car {
+	@Override
+	public void go(int distance) {
+		// some instructions
+	}
+}
+```
+Of course we can create objects in the following way:
+```Java
+Car c = new Car();
+Taxi t = new Taxi();
+```
+This is obvious. The Liskov rule states that every object of class `Taxi` can be considered as object of class `Car`. So, we can create object in the following way:
+```Java
+Car t = new Taxi();
+```
+We can also execute the following instructions:
+```Java
+Taxi t = new Taxi();
+Car c = (Car)t;
+```
+We can also execute the following function:
+```Java
+void f(Car car) {
+}
+```
+for objects:
+```Java
+Car c = new Car();
+Taxi t = new Taxi();
+f(c);
+f(t);
+```
+The Liskov rule demands to project the software in that way, that we should be able to use every `Taxi` object in the same way as we use `Car` object. It means that method `go(int distance)` in `Taxi` class cannot throw exception if the overridden method in `Car` object does not. 
+
+## Interface segregation principle
+
+According to [Wikipedia](https://en.wikipedia.org/wiki/SOLID_(object-oriented_design)https://en.wikipedia.org/wiki/SOLID_(object-oriented_design))
+
+> Many client-specific interfaces are better than one general-purpose interface.
+
+It means that we should create interfaces that describes as narrow functionality as possible. It can be easily seen on `ArrayList` class from Java Collection library (see [documentation of Java](http://docs.oracle.com/javase/7/docs/api/java/util/ArrayList.html)). `ArrayList` implements the following interfaces:
+
+- `Serializable`
+- `Cloneable`
+- `Iterable<E>`
+- `Collection<E>`
+- `List<E>`
+- `RandomAccess`
+
+It means that `ArrayList` has method of many different interfaces. If developer wants to use `ArrayList` as `List` one cannot be aware of other methods of `ArrayList` because one does not need them. And because there are more classes implementing `List` interface, developer can choose the best suitable for one's needs.
+
+## Dependency inversion principle
+
+According to [Wikipedia](https://en.wikipedia.org/wiki/Dependency_inversion_principle) the sense of this rule can be describe as follows:
+
+> A. High-level modules should not depend on low-level modules. Both should depend on abstractions.  
+B. Abstractions should not depend on details. Details should depend on abstractions.
+
+Let's consider the example of web application displaying content of database. We have module responsible for displaying content of database and module responsible for obtaining data from user. Those two modules depends on the module responsible for reading and writing database. This module depends on module responsible for connection with database server.
+
+Another example is `List` interface. If we use the interface, we want to be able to add elements to list and remove elements from the list. We do not want to know how those methods are implemented in detail.
+
+When we project the software, we should think what it should do first and then how it should be implemented.
+
+## Exercises
+
+## Sources
+1. [Polish Wiki - SOLID](https://pl.wikipedia.org/wiki/SOLID_(programowanie_obiektowe))
+2. [English Wiki - SOLID](https://en.wikipedia.org/wiki/SOLID_(object-oriented_design))
+
 
 [Up](#table-of-contents) [Back](https://github.com/PawelBogdan/BecomeJavaHero/wiki)
