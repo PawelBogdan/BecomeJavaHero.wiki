@@ -14,6 +14,8 @@
     3. [Liskov substitution principle](#liskov-substitution-principle)
     4. [Interface segregation principle](#interface-segregation-principle)
     5. [Dependency inversion principle](#dependency-inversion-principle)
+    6. [Exercises](#exercises-1)
+    7. [Sources](#sources-1)
 
 
 # Object vs Class
@@ -351,6 +353,8 @@ Another example is `List` interface. If we use the interface, we want to be able
 When we project the software, we should think what it should do first and then how it should be implemented.
 
 ## Exercises
+
+1. Prepare objected oriented software for ATM.
 
 ## Sources
 1. [Polish Wiki - SOLID](https://pl.wikipedia.org/wiki/SOLID_(programowanie_obiektowe))
