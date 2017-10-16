@@ -1,12 +1,18 @@
 # Table of contents
 
-1. [Object vs class](#object-vs-class)
+1. [Introduction to classes](#introduction-to-classes)
+    1. [Introduction](#introduction)
+    2. [Encapsulation](#encapsulation)
+    3. [Immutable object](#immutable-object)
+    4. [Inheritance](#inheritance)
+    5. [Few fast questions](#few-fast-questions)
+    6. [Exercises](#exercises)
 2. [Relations between classes](#relations-between-classes)
     1. [Association](#association)
     2. [Aggregation](#aggregation)
     3. [Composition](#composition)
-    4. [Inheritance](#inheritance)
-    5. [Exercises](#exercises)
+    4. [Inheritance](#inheritance-1)
+    5. [Exercises](#exercises-1)
     6. [Sources](#sources)
 3. [SOLID](#solid)
     1. [Single responsibility principle](#single-responsibility-principle)
@@ -14,11 +20,13 @@
     3. [Liskov substitution principle](#liskov-substitution-principle)
     4. [Interface segregation principle](#interface-segregation-principle)
     5. [Dependency inversion principle](#dependency-inversion-principle)
-    6. [Exercises](#exercises-1)
+    6. [Exercises](#exercises-2)
     7. [Sources](#sources-1)
 
 
-# Object vs Class
+# Introduction to classes
+
+## Introduction
 
 Class is description of some abstraction of surrounding world. For example:
 ```Java
@@ -33,6 +41,56 @@ Object is concrete being satisfying this abstraction. For example:
 Car mercedes = new Car("green", 100);
 Car ferrari = new Car("red", 10);
 ```
+
+## Encapsulation
+
+According to [Wikipedia](https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)):
+
+> encapsulation is used to refer to one of two related but distinct notions, and sometimes to the combination thereof:  
+    A language mechanism for restricting direct access to some of the object's components.  
+    A language construct that facilitates the bundling of data with the methods (or other functions) operating on that data.
+
+## Immutable object
+
+According to [Wikipedia](https://en.wikipedia.org/wiki/Immutable_object)):
+
+> an immutable object (unchangeable object) is an object whose state cannot be modified after it is created
+
+
+## Inheritance
+
+According to [Wikipedia](https://en.wikipedia.org/wiki/Inheritance_(object-oriented_programming)):
+
+> inheritance is when an object or class is based on another object (prototypal inheritance) or class (class-based inheritance), using the same implementation. Inheritance in most class-based object oriented languages is a mechanism in which one object acquires all the properties and behaviours of parent object.
+
+## Few fast questions
+
+1. `final` vs `finalize` vs `finally`
+2. Kinds of exceptions
+3. Static vs non-static
+4. What is enumerator?
+5. Nested classes? [For details you can check here](http://www.tutorialspoint.com/java/java_innerclasses.htm)
+6. Java Collections API [Details](https://docs.oracle.com/javase/tutorial/collections/index.html)
+
+## Exercises
+
+1. Pull project `Training002` and import it to eclipse
+2. Change class `pl.edu.bogdan.training.exercises.encapsulation.Circle` to be encapsulated
+3. Make your class from point 2 implement interface `pl.edu.bogdan.training.exercises.interfaces.Figure`
+4. Make your class from point 3 be immutable. How to forbid to extend this class?
+5. You have the following inheritance hierarchy:
+![Inheritance](https://github.com/PawelBogdan/BecomeJavaHero/blob/master/Wiki/Images/uml-inheritance-hierarchy.png)
+in place of `Class2` put `Car` and fill the diagram. 
+6. For classes `pl.edu.bogdan.training.exercises.abstraction.Car`, `pl.edu.bogdan.training.exercises.abstraction.Plane` and `pl.edu.bogdan.training.exercises.abstraction.Plane`:
+    1. Fix them
+    2. Find some abstraction layer to reduce the amount of code and to be able to:
+         - create table {new Car(), new Ship(), new Plane()}
+         - iterate over this table and run `go` method
+7. Create enumerator for keeping colours. Each colour has to have field with hexadecimal value
+8. Fix enum `pl.edu.bogdan.training.exercises.enumerator.Operation` that way, the `calc` method returns appropriate value of mathematical operation.
+9. Fix class `pl.edu.bogdan.training.exercises.sorting.Person`, create list of persons and sort it lexicographically using anonymous class
+10. Adapt class `pl.edu.bogdan.training.exercises.sorting.Person` to keep its objects in `HashSet` effectively
+11. Download any book in txt format from [WolneLektury](http://wolnelektury.pl/) and count frequency of each letter in this book (use `Map` collection)
 
 [Up](#table-of-contents) [Back](https://github.com/PawelBogdan/BecomeJavaHero/wiki)
 
@@ -223,10 +281,7 @@ public class Taxi extends Car {
 
 1. Construct your examples of each relation
 2. Construct one big application from classes presented in examples
-3. You have the following inheritance hierarchy:
-![Inheritance](https://github.com/PawelBogdan/BecomeJavaHero/blob/master/Wiki/Images/uml-inheritance-hierarchy.png)
-in place of `Class2` put `Car` and fill the diagram. 
-4. Which of these relation you use to implement [Facade pattern](https://en.wikipedia.org/wiki/Facade_pattern). Construct an example.
+3. Which of these relation you use to implement [Facade pattern](https://en.wikipedia.org/wiki/Facade_pattern). Construct an example.
 
 [Up](#table-of-contents) [Back](https://github.com/PawelBogdan/BecomeJavaHero/wiki)
 
