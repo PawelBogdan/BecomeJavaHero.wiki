@@ -75,14 +75,14 @@ According to [Wikipedia](https://en.wikipedia.org/wiki/Inheritance_(object-orien
 ## Exercises
 
 1. Pull project `Training002` and import it to eclipse
-2. Change class `pl.edu.bogdan.training.exercises.encapsulation.Circle` to be encapsulated
-3. Make your class from point 2 implement interface `pl.edu.bogdan.training.exercises.interfaces.Figure`
+2. Change class `pl.edu.bogdan.training.exercises.encapsulation.Circle` to be encapsulated. Add exceptions where appropriate.
+3. Make your class from point 2 implement interface `pl.edu.bogdan.training.exercises.interfaces.Figure`. Remember about exceptions.
 4. Make your class from point 3 be immutable. How to forbid to extend this class?
 5. You have the following inheritance hierarchy:
 ![Inheritance](https://github.com/PawelBogdan/BecomeJavaHero/blob/master/Wiki/Images/uml-inheritance-hierarchy.png)
-in place of `Class2` put `Car` and fill the diagram. 
+in place of `Class2` put `Car` and fill the diagram. Remember about exceptions.
 6. For classes `pl.edu.bogdan.training.exercises.abstraction.Car`, `pl.edu.bogdan.training.exercises.abstraction.Plane` and `pl.edu.bogdan.training.exercises.abstraction.Plane`:
-    1. Fix them
+    1. Fix them (every rule mentioned before)
     2. Find some abstraction layer to reduce the amount of code and to be able to:
          - create table {new Car(), new Ship(), new Plane()}
          - iterate over this table and run `go` method
@@ -91,6 +91,7 @@ in place of `Class2` put `Car` and fill the diagram.
 9. Fix class `pl.edu.bogdan.training.exercises.sorting.Person`, create list of persons and sort it lexicographically using anonymous class
 10. Adapt class `pl.edu.bogdan.training.exercises.sorting.Person` to keep its objects in `HashSet` effectively
 11. Download any book in txt format from [WolneLektury](http://wolnelektury.pl/) and count frequency of each letter in this book (use `Map` collection)
+12. Create class which can have only one instance.
 
 [Up](#table-of-contents) [Back](https://github.com/PawelBogdan/BecomeJavaHero/wiki)
 
