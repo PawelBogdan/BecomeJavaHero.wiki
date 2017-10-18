@@ -92,6 +92,9 @@ in place of `Class2` put `Car` and fill the diagram. Remember about exceptions.
 10. Adapt class `pl.edu.bogdan.training.exercises.sorting.Person` to keep its objects in `HashSet` effectively
 11. Download any book in txt format from [WolneLektury](http://wolnelektury.pl/) and count frequency of each letter in this book (use `Map` collection)
 12. Create class which can have only one instance.
+13. Consider class keeping information about some events and time of those events. How do you implement them
+14. Implement classes `A` and `B` that way object of class `B` is able to access private field of object of class `A`
+15. Fix the mistake in package `pl.edu.bogdan.training.exercises.inheritance`. 
 
 [Up](#table-of-contents) [Back](https://github.com/PawelBogdan/BecomeJavaHero/wiki)
 
@@ -281,8 +284,12 @@ public class Taxi extends Car {
 ## Exercises
 
 1. Construct your examples of each relation
-2. Construct one big application from classes presented in examples
-3. Which of these relation you use to implement [Facade pattern](https://en.wikipedia.org/wiki/Facade_pattern). Construct an example.
+2. Model using UML and Java code the following scenario:
+   - There are following classes: `School`, `Teacher`, `Student`, `Class`
+   - Teacher works in school and teaches class, every teacher can teach at most 5 classes
+   - Student attends at most 10 classes
+   - At most 25 student can attend specified class
+   - School can have at most 20 classes and 50 teachers
 
 [Up](#table-of-contents) [Back](https://github.com/PawelBogdan/BecomeJavaHero/wiki)
 
