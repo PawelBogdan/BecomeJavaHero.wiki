@@ -1,6 +1,7 @@
 # Table of content
 
 1. [Training 17th October](#training-17th-october)
+2. [Training 20th October](#training-20th-october)
 
 # Training 17th October
 
@@ -38,3 +39,22 @@
 
 1. Continuation of relations between classes
 2. Solid rules
+
+# Training 20th October
+
+## Agenda
+
+1. Java collections
+2. Nested classes
+3. Singleton
+4. Association of classes
+
+## Homework
+1. Train Java programming (write some programs which contain loops, lists, map and associations)
+2. Consider how to implement Singleton pattern using unums
+
+## Next training
+
+1. Next relations between classes (aggregation and composition)
+2. Modelling real life example with UML diagrams and Java code
+3. SOLID rules, examples and exercises
