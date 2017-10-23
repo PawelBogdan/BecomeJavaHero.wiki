@@ -417,7 +417,11 @@ When we project the software, we should think what it should do first and then h
 
 ## Exercises
 
-1. Prepare objected oriented software for ATM.
+1. Fix class `pl.edu.bogdan.training.solid.exercise1.ReportGenerator.ReportItem`  to be correct with SOLID rules
+2. Fix class `pl.edu.bogdan.training.solid.exercise2.PrinterDriver`  to be correct with SOLID rules
+3. Divide methods in `pl.edu.bogdan.training.solid.exercise3.Car` into more specialized interfaces.
+4. Fix class `pl.edu.bogdan.training.solid.exercise4.DatabaseConnector`  to be correct with SOLID rules
+5. Prepare objected oriented software for ATM.
 
 ## Sources
 1. [Polish Wiki - SOLID](https://pl.wikipedia.org/wiki/SOLID_(programowanie_obiektowe))
