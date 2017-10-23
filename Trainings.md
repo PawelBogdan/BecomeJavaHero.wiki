@@ -2,6 +2,7 @@
 
 1. [Training 17th October](#training-17th-october)
 2. [Training 20th October](#training-20th-october)
+2. [Training 24th October](#training-24th-october)
 
 # Training 17th October
 
@@ -58,3 +59,24 @@
 1. Next relations between classes (aggregation and composition)
 2. Modelling real life example with UML diagrams and Java code
 3. SOLID rules, examples and exercises
+
+# Training 24th October
+
+## Summary from last training
+
+1. Nested classes
+2. Java collections
+3. Associations of classes
+
+## Agenda
+
+1. Aggregation of classes
+2. Composition of classes
+3. Exercises (with UML diagrams)
+4. SOLID rules
+
+## Next training
+
+1. Continuation of SOLID rules
+2. Exercises
+3. Design patterns
