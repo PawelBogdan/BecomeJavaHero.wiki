@@ -70,3 +70,4 @@ How do you use this pattern? Consider class `pl.edu.bogdan.training.patterns.bui
 # Sources
 
 1. Joshua Bloch _Java. Efektywne programowanie_, wydanie II
+2. Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides: Inżynieria oprogramowania: Wzorce projektowe (Wyd. II). Warszawa: WNT, 2008.
