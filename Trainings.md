@@ -2,7 +2,8 @@
 
 1. [Training 17th October](#training-17th-october)
 2. [Training 20th October](#training-20th-october)
-2. [Training 24th October](#training-24th-october)
+3. [Training 24th October](#training-24th-october)
+4. [Training 3rd November](#training-3rd-november)
 
 # Training 17th October
 
@@ -80,3 +81,18 @@
 1. Continuation of SOLID rules
 2. Exercises
 3. Design patterns
+
+# Training 3rd November
+
+## Summary from last training
+
+1. SOLID rules
+2. Projecting open oriented software
+
+## Agenda
+
+1. Design patterns
+
+## Next training
+
+1. Continuation of design patterns
