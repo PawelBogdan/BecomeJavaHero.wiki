@@ -175,6 +175,15 @@ Now in the project `Training011` add following features:
 5. Add possibility to display all books of chosen publisher
 6. Add possibility to add book
 
+## Additional sources after our discussion
+
+1. [How often should Connection, Statement and ResultSet be closed in JDBC?](https://stackoverflow.com/questions/5602772/how-often-should-connection-statement-and-resultset-be-closed-in-jdbc)
+2. [When my app loses connection, how should I recover it?](https://stackoverflow.com/questions/8345133/when-my-app-loses-connection-how-should-i-recover-it)
+3. [Is it safe to use a static java.sql.Connection instance in a multithreaded system?](https://stackoverflow.com/questions/9428573/is-it-safe-to-use-a-static-java-sql-connection-instance-in-a-multithreaded-syste/)
+4. [How should I connect to JDBC database / datasource in a servlet based application?](https://stackoverflow.com/questions/2299469/how-should-i-connect-to-jdbc-database-datasource-in-a-servlet-based-applicatio)
+5. [Am I Using JDBC Connection Pooling?](https://stackoverflow.com/questions/7592056/am-i-using-jdbc-connection-pooling)
+6. [Pretty interesting tutorial](http://balusc.omnifaces.org/2008/07/dao-tutorial-data-layer.html)
+
 # JPA - Java Persistent API
 
 # Exercises
