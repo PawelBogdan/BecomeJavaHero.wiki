@@ -160,7 +160,7 @@ Use `pl.edu.bogdan.training.db.App4` to display the whole table `persons` from `
 
 Go to page [anonco.pl](http://anonco.pl/przykladowa-baza-danych-biblioteka/) and download zip file from [this link](http://anonco.pl/contents/sql/training-databases/library/script_structure_data.zip). This file contains the definition of structure of our database and some example data. After unziping it, execute the following commands:
 ```bash
-> iconv -f ascii -t utf8 biblioteka\ -\ skrypt\ struktura\ +\ dane.sql > temp.sql
+> iconv -f cp1250 -t utf8 biblioteka\ -\ skrypt\ struktura\ +\ dane.sql > temp.sql
 > sed -i 's/NVARCHAR/VARCHAR/g' temp.sql
 > tail -n +10 temp.sql > biblioteka.sql
 > cp biblioteka.sql /tmp/
@@ -186,10 +186,200 @@ Now in the project `Training011` add following features:
 
 # JPA - Java Persistent API
 
+We can use more sophisticated way to use database. We can define classes which describes the tables in database. To use this mechanism we need to add the following dependency:
+```xml
+<dependency>
+	<groupId>javax</groupId>
+	<artifactId>javaee-api</artifactId>
+	<version>7.0</version>
+	<scope>provided</scope>
+</dependency>
+```
+
+Of course JPA is not enough. We need to add engine which implements methods of JPA:
+```xml
+<dependency>
+	<groupId>org.hibernate</groupId>
+	<artifactId>hibernate-core</artifactId>
+	<version>5.2.12.Final</version>
+</dependency>
+<dependency>
+	<groupId>org.hibernate</groupId>
+	<artifactId>hibernate-entitymanager</artifactId>
+	<version>5.2.12.Final</version>
+</dependency>
+```
+
+Of course we need to add dependencies to databases drivers as we did last time.
+
+We will show details of using the databases via JPA. We need to create empty database:
+
+```Java
+public class App1  {
+    public static void main( String[] args ) {
+    	String url = "jdbc:sqlite:../Wiki/Databases/test2.sqlite3";
+    	try (Connection conn = DriverManager.getConnection(url)) {
+    		
+    	} catch (SQLException e) {
+    		e.printStackTrace();
+    	}
+    }
+}
+```
+
+And now we can create the structure of this database be defining the special annotated classes:
+
+```Java
+@Entity
+public class User {
+	@Id
+	@GeneratedValue(strategy = GenerationType.AUTO)
+	private int id;
+	private String firstName;
+	private String lastName;
+	private int age;
+	public String getFirstName() {
+		return firstName;
+	}
+	public void setFirstName(String firstName) {
+		this.firstName = firstName;
+	}
+	public String getLastName() {
+		return lastName;
+	}
+	public void setLastName(String lastName) {
+		this.lastName = lastName;
+	}
+	public int getAge() {
+		return age;
+	}
+	public void setAge(int age) {
+		this.age = age;
+	}
+	public User(String firstName, String lastName, int age) {
+		super();
+		this.firstName = firstName;
+		this.lastName = lastName;
+		this.age = age;
+	}
+	public User() {
+		
+	}
+	public int getId() {
+		return id;
+	}
+	public void setId(int id) {
+		this.id = id;
+	}
+}
+```
+
+We can use it as follows:
+```Java
+public class App2 {
+	public static void main(String[] args) {
+		EntityManagerFactory entityManagerFactory = Persistence.createEntityManagerFactory("pl.edu.bogdan.training.db.entity");
+		EntityManager em = entityManagerFactory.createEntityManager();
+		
+		em.getTransaction().begin();
+		
+		User user = new User("Paweł", "Bogdan", 28);
+		em.persist(user);
+		em.getTransaction().commit();
+		em.close();
+		entityManagerFactory.close();
+	}
+}
+```
+
+This program will fail, because we need to put the following file in directory `src/resources/META-INF/persistance.xml`:
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="2.0"
+	xmlns="http://java.sun.com/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://java.sun.com/xml/ns/persistence
+http://java.sun.com/xml/ns/persistence/persistence_2_0.xsd">
+	<persistence-unit name="pl.edu.bogdan.training.db.entity"
+		transaction-type="RESOURCE_LOCAL">
+
+		<provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+		<class>pl.edu.bogdan.training.db.entity.User</class>
+		<properties>
+			<property name="hibernate.dialect" value="org.hibernate.dialect.SQLiteDialect" />
+			<property name="javax.persistence.jdbc.url" value="jdbc:sqlite:../Wiki/Databases/test2.sqlite3" />
+			<property name="hibernate.hbm2ddl.auto" value="update" />
+			<property name="hibernate.connection.driver_class" value="org.sqlite.JDBC"/>
+		</properties>
+	</persistence-unit>
+</persistence>
+```
+
+This program creates table named the same as class, and columns have the same names as fields. We can change name by using parameters of Entity annotation or Column annotation.
+
+## Exercises
+
+1. Change names of created table and columns names
+2. Add Table `Role` connected with table `User` in natural way.
+3. Create some records in both tables.
+
+## Quering database
+
+There are two ways to define query
+
+### JPQL - Java Persistence Query language
+
+This method is very similar to SQL language. See the following example:
+```Java
+Query query = em.createQuery("Select r from Role r");
+List<Role> roles = query.getResultList();
+		
+for (Role role : roles) {
+	System.out.println(role.getName());
+}
+```
+
+According to [this site](https://www.tutorialspoint.com/jpa/jpa_jpql.htm) Every query should have the following form:
+```
+SELECT ... FROM ...
+[WHERE ...]
+[GROUP BY ... [HAVING ...]]
+[ORDER BY ...]
+```
+
+### Criteria API
+
+According to [the following site](https://www.tutorialspoint.com/jpa/jpa_criteria_api.htm) every query has the following form:
+```Java
+CriteriaBuilder cb = em.getCriteriaBuilder();
+
+CriteriaQuery<Entity class> cq = cb.createQuery(Entity.class);
+Root<Entity> from = cq.from(Entity.class);
+
+cq.select(Entity);
+TypedQuery<Entity> q = em.createQuery(cq);
+List<Entity> allitems = q.getResultList();
+```
+
+You can see this in the following example:
+```Java
+CriteriaBuilder cb = em.getCriteriaBuilder();
+CriteriaQuery<Role> cq = cb.createQuery(Role.class);
+Root<Role> from = cq.from(Role.class);
+TypedQuery<Role> tq = em.createQuery(cq);
+List<Role> roles = tq.getResultList();
+for (Role role : roles) {
+	System.out.println(role.toString());
+}
+```
+
+
 # Exercises
 
 # Sources
 1. Oracle Certified Proffesional Java SE 8 Programmer II. Study Guide - book written by J. Boyarsky and S. Selikoff
 2. [Tutorialspoint - jdbc](https://www.tutorialspoint.com/jdbc/index.htm)
 3. [Tutorialspoint - sqlite](https://www.tutorialspoint.com/sqlite/index.htm)
-4. [CodeJava](http://www.codejava.net/java-se/jdbc/connect-to-sqlite-via-jdbc)
+4. [Tutorialspoint - jpa](https://www.tutorialspoint.com/jpa/index.htm)
+5. [Jboss doc](https://docs.jboss.org/hibernate/orm/3.6/quickstart/en-US/html/hibernate-gsg-tutorial-jpa.html
+6. [CodeJava](http://www.codejava.net/java-se/jdbc/connect-to-sqlite-via-jdbc)
+7. [Stackoverflow](https://stackoverflow.com/questions/17587753/does-hibernate-fully-support-sqlite)
