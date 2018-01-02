@@ -6,4 +6,5 @@
 5. [Dependency Injection](https://github.com/PawelBogdan/BecomeJavaHero/wiki/Dependency-Injection)
 6. [Database Access](https://github.com/PawelBogdan/BecomeJavaHero/wiki/Database-access)
 7. [JSF](https://github.com/PawelBogdan/BecomeJavaHero/wiki/JSF---JavaServer-Faces)
-8. [Trainings](https://github.com/PawelBogdan/BecomeJavaHero/wiki/Trainings)
+8. [PrimeFaces](https://github.com/PawelBogdan/BecomeJavaHero/wiki/PrimeFaces)
+9. [Trainings](https://github.com/PawelBogdan/BecomeJavaHero/wiki/Trainings)
